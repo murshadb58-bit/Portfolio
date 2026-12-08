@@ -1,0 +1,55 @@
+<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="750" fill="#07080A"/>
+  <rect x="0.5" y="0.5" width="1199" height="749" stroke="#1E222B"/>
+  <path d="M0 150H1200M0 300H1200M0 450H1200M0 600H1200M240 0V750M480 0V750M720 0V750M960 0V750" stroke="#FFFFFF" stroke-opacity="0.03"/>
+  <!-- Outer Frame -->
+  <rect x="64" y="56" width="1072" height="638" rx="18" fill="#0D0F13" stroke="#242933"/>
+  <!-- Header -->
+  <rect x="64" y="56" width="1072" height="56" rx="18" fill="#12151B"/>
+  <text x="96" y="89" fill="#F4F6F8" font-family="sans-serif" font-size="16" font-weight="700">UNIFORM TEXTILE</text>
+  <rect x="960" y="70" width="144" height="28" rx="8" fill="#B8FF2C"/>
+  <text x="984" y="88" fill="#07080A" font-family="sans-serif" font-size="11" font-weight="700">Customer Ordering</text>
+  <!-- Left: Product Management & Ordering -->
+  <rect x="96" y="138" width="600" height="522" rx="14" fill="#12151B" stroke="#242933"/>
+  <text x="122" y="172" fill="#B8FF2C" font-family="monospace" font-size="11">PRODUCT MANAGEMENT &amp; STOREFRONT</text>
+  <text x="122" y="200" fill="#F4F6F8" font-family="sans-serif" font-size="19" font-weight="700">Textile Catalogue &amp; Order Workflow</text>
+  <rect x="122" y="226" width="260" height="190" rx="12" fill="#0B0D11" stroke="#1E222B"/>
+  <rect x="140" y="244" width="224" height="96" rx="8" fill="#181C24"/>
+  <rect x="140" y="356" width="150" height="14" rx="4" fill="#2A3140"/>
+  <rect x="140" y="382" width="100" height="12" rx="4" fill="#B8FF2C" fill-opacity="0.35"/>
+  <rect x="406" y="226" width="260" height="190" rx="12" fill="#0B0D11" stroke="#1E222B"/>
+  <rect x="424" y="244" width="224" height="96" rx="8" fill="#181C24"/>
+  <rect x="424" y="356" width="160" height="14" rx="4" fill="#2A3140"/>
+  <rect x="424" y="382" width="100" height="12" rx="4" fill="#B8FF2C" fill-opacity="0.35"/>
+  <!-- MySQL + Prisma Persistence Bar -->
+  <rect x="122" y="440" width="544" height="194" rx="12" fill="#0B0D11" stroke="#1E222B"/>
+  <text x="144" y="472" fill="#A1A8B3" font-family="monospace" font-size="11">EXPRESS.JS API · PRISMA ORM · MYSQL</text>
+  <rect x="144" y="494" width="500" height="44" rx="8" fill="#12151B" stroke="#222731"/>
+  <text x="162" y="520" fill="#F4F6F8" font-family="sans-serif" font-size="12">Admin Order Management</text>
+  <rect x="520" y="505" width="104" height="22" rx="11" fill="#B8FF2C" fill-opacity="0.16"/>
+  <text x="540" y="520" fill="#B8FF2C" font-family="monospace" font-size="10">Confirmed</text>
+  <rect x="144" y="552" width="500" height="44" rx="8" fill="#12151B" stroke="#222731"/>
+  <text x="162" y="578" fill="#F4F6F8" font-family="sans-serif" font-size="12">Product Inventory &amp; Order Records</text>
+  <rect x="520" y="563" width="104" height="22" rx="11" fill="#38BDF8" fill-opacity="0.16"/>
+  <text x="548" y="578" fill="#38BDF8" font-family="monospace" font-size="10">MySQL</text>
+  <!-- Right: Automated Hostinger SMTP Emails -->
+  <rect x="720" y="138" width="384" height="522" rx="14" fill="#12151B" stroke="#242933"/>
+  <text x="746" y="172" fill="#B8FF2C" font-family="monospace" font-size="11">HOSTINGER SMTP AUTOMATION</text>
+  <text x="746" y="200" fill="#F4F6F8" font-family="sans-serif" font-size="18" font-weight="700">Automated Order Emails</text>
+  <rect x="746" y="228" width="332" height="176" rx="12" fill="#0B0D11" stroke="#B8FF2C" stroke-opacity="0.35"/>
+  <text x="768" y="258" fill="#B8FF2C" font-family="monospace" font-size="11">TO: CUSTOMER</text>
+  <text x="768" y="286" fill="#F4F6F8" font-family="sans-serif" font-size="14" font-weight="600">Order Confirmation Email</text>
+  <rect x="768" y="308" width="260" height="12" rx="4" fill="#232834"/>
+  <rect x="768" y="330" width="210" height="12" rx="4" fill="#1D222D"/>
+  <rect x="768" y="356" width="120" height="24" rx="12" fill="#B8FF2C" fill-opacity="0.16"/>
+  <text x="786" y="372" fill="#B8FF2C" font-family="monospace" font-size="10">Sent via SMTP</text>
+
+  <rect x="746" y="424" width="332" height="176" rx="12" fill="#0B0D11" stroke="#242933"/>
+  <text x="768" y="454" fill="#38BDF8" font-family="monospace" font-size="11">TO: ADMIN</text>
+  <text x="768" y="482" fill="#F4F6F8" font-family="sans-serif" font-size="14" font-weight="600">Admin Order Notification</text>
+  <rect x="768" y="504" width="260" height="12" rx="4" fill="#232834"/>
+  <rect x="768" y="526" width="190" height="12" rx="4" fill="#1D222D"/>
+  <rect x="768" y="552" width="120" height="24" rx="12" fill="#38BDF8" fill-opacity="0.16"/>
+  <text x="788" y="568" fill="#38BDF8" font-family="monospace" font-size="10">Alert Triggered</text>
+  <text x="746" y="634" fill="#717884" font-family="monospace" font-size="11">Next.js · Node.js · Express · Prisma · MySQL</text>
+</svg>
