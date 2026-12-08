@@ -1,0 +1,61 @@
+<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="750" fill="#07080A"/>
+  <rect x="0.5" y="0.5" width="1199" height="749" stroke="#1E222B"/>
+  <path d="M0 150H1200M0 300H1200M0 450H1200M0 600H1200M240 0V750M480 0V750M720 0V750M960 0V750" stroke="#FFFFFF" stroke-opacity="0.03"/>
+  <!-- Storefront Frame -->
+  <rect x="64" y="56" width="1072" height="638" rx="18" fill="#0D0F13" stroke="#242933"/>
+  <!-- Nav Bar -->
+  <rect x="64" y="56" width="1072" height="58" rx="18" fill="#12151B"/>
+  <text x="98" y="91" fill="#F4F6F8" font-family="sans-serif" font-size="16" font-weight="700">MUGHAL INTERIOR</text>
+  <rect x="420" y="77" width="80" height="16" rx="4" fill="#232834"/>
+  <rect x="520" y="77" width="80" height="16" rx="4" fill="#232834"/>
+  <rect x="620" y="77" width="80" height="16" rx="4" fill="#232834"/>
+  <rect x="980" y="70" width="124" height="30" rx="8" fill="#B8FF2C"/>
+  <text x="1008" y="89" fill="#07080A" font-family="sans-serif" font-size="11" font-weight="700">Cart Drawer</text>
+  <!-- Hero Storefront Banner -->
+  <rect x="96" y="142" width="668" height="200" rx="14" fill="#131720" stroke="#242933"/>
+  <text x="128" y="186" fill="#B8FF2C" font-family="monospace" font-size="11">INTERIOR PRODUCT CATALOGUE</text>
+  <text x="128" y="226" fill="#F4F6F8" font-family="sans-serif" font-size="28" font-weight="700">Curated Interior Surfaces</text>
+  <text x="128" y="254" fill="#A1A8B3" font-family="sans-serif" font-size="14">Product showcase, variant details &amp; online ordering</text>
+  <rect x="128" y="280" width="150" height="36" rx="8" fill="#B8FF2C"/>
+  <text x="150" y="302" fill="#07080A" font-family="sans-serif" font-size="12" font-weight="700">Browse Catalogue</text>
+  <!-- Admin / Order Summary Panel -->
+  <rect x="788" y="142" width="316" height="516" rx="14" fill="#12151B" stroke="#242933"/>
+  <text x="814" y="178" fill="#B8FF2C" font-family="monospace" font-size="11">ORDER &amp; ADMIN PANEL</text>
+  <text x="814" y="206" fill="#F4F6F8" font-family="sans-serif" font-size="17" font-weight="600">Shopping Cart &amp; Orders</text>
+  <rect x="814" y="232" width="264" height="86" rx="10" fill="#0B0D11" stroke="#1E222B"/>
+  <rect x="830" y="250" width="52" height="50" rx="8" fill="#1D222D"/>
+  <rect x="896" y="254" width="130" height="14" rx="4" fill="#2A3140"/>
+  <rect x="896" y="278" width="84" height="12" rx="4" fill="#1D222D"/>
+  <rect x="814" y="334" width="264" height="86" rx="10" fill="#0B0D11" stroke="#1E222B"/>
+  <rect x="830" y="352" width="52" height="50" rx="8" fill="#1D222D"/>
+  <rect x="896" y="356" width="144" height="14" rx="4" fill="#2A3140"/>
+  <rect x="896" y="380" width="96" height="12" rx="4" fill="#1D222D"/>
+  <rect x="814" y="454" width="264" height="100" rx="10" fill="#0B0D11" stroke="#242933"/>
+  <text x="834" y="486" fill="#A1A8B3" font-family="monospace" font-size="11">ADMIN MANAGEMENT</text>
+  <text x="834" y="512" fill="#F4F6F8" font-family="sans-serif" font-size="13">Inventory · Order Status</text>
+  <rect x="834" y="526" width="110" height="8" rx="4" fill="#B8FF2C" fill-opacity="0.7"/>
+  <rect x="814" y="582" width="264" height="44" rx="10" fill="#B8FF2C"/>
+  <text x="890" y="609" fill="#07080A" font-family="sans-serif" font-size="13" font-weight="700">Manage Checkout</text>
+  <!-- Product Grid Cards -->
+  <rect x="96" y="366" width="208" height="292" rx="14" fill="#12151B" stroke="#242933"/>
+  <rect x="114" y="384" width="172" height="142" rx="10" fill="#181C24"/>
+  <rect x="114" y="544" width="136" height="14" rx="4" fill="#2A3140"/>
+  <rect x="114" y="568" width="92" height="12" rx="4" fill="#1E2430"/>
+  <rect x="114" y="604" width="172" height="34" rx="8" fill="#B8FF2C" fill-opacity="0.14" stroke="#B8FF2C" stroke-opacity="0.35"/>
+  <text x="155" y="625" fill="#B8FF2C" font-family="sans-serif" font-size="11" font-weight="600">Product Details</text>
+
+  <rect x="326" y="366" width="208" height="292" rx="14" fill="#12151B" stroke="#242933"/>
+  <rect x="344" y="384" width="172" height="142" rx="10" fill="#181C24"/>
+  <rect x="344" y="544" width="144" height="14" rx="4" fill="#2A3140"/>
+  <rect x="344" y="568" width="84" height="12" rx="4" fill="#1E2430"/>
+  <rect x="344" y="604" width="172" height="34" rx="8" fill="#B8FF2C" fill-opacity="0.14" stroke="#B8FF2C" stroke-opacity="0.35"/>
+  <text x="385" y="625" fill="#B8FF2C" font-family="sans-serif" font-size="11" font-weight="600">Product Details</text>
+
+  <rect x="556" y="366" width="208" height="292" rx="14" fill="#12151B" stroke="#242933"/>
+  <rect x="574" y="384" width="172" height="142" rx="10" fill="#181C24"/>
+  <rect x="574" y="544" width="128" height="14" rx="4" fill="#2A3140"/>
+  <rect x="574" y="568" width="98" height="12" rx="4" fill="#1E2430"/>
+  <rect x="574" y="604" width="172" height="34" rx="8" fill="#B8FF2C" fill-opacity="0.14" stroke="#B8FF2C" stroke-opacity="0.35"/>
+  <text x="615" y="625" fill="#B8FF2C" font-family="sans-serif" font-size="11" font-weight="600">Product Details</text>
+</svg>

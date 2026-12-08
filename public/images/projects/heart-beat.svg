@@ -1,0 +1,56 @@
+<svg width="1200" height="750" viewBox="0 0 1200 750" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1200" height="750" fill="#07080A"/>
+  <rect x="0.5" y="0.5" width="1199" height="749" stroke="#1E222B"/>
+  <path d="M0 150H1200M0 300H1200M0 450H1200M0 600H1200M240 0V750M480 0V750M720 0V750M960 0V750" stroke="#FFFFFF" stroke-opacity="0.03"/>
+  <!-- Frame -->
+  <rect x="64" y="56" width="1072" height="638" rx="18" fill="#0D0F13" stroke="#242933"/>
+  <rect x="64" y="56" width="1072" height="54" rx="18" fill="#12151B"/>
+  <text x="96" y="88" fill="#F4F6F8" font-family="sans-serif" font-size="15" font-weight="700">HEART BEAT · MACHINE MONITORING SYSTEM</text>
+  <rect x="860" y="70" width="244" height="28" rx="8" fill="#B8FF2C" fill-opacity="0.14" stroke="#B8FF2C" stroke-opacity="0.4"/>
+  <text x="880" y="88" fill="#B8FF2C" font-family="monospace" font-size="11">UTC → PKT (UTC+5) CONVERSION</text>
+  <!-- Top Pipeline Row -->
+  <rect x="96" y="136" width="320" height="144" rx="14" fill="#12151B" stroke="#242933"/>
+  <text x="120" y="168" fill="#B8FF2C" font-family="monospace" font-size="11">TELEMETRY INGESTION</text>
+  <text x="120" y="198" fill="#F4F6F8" font-family="sans-serif" font-size="19" font-weight="700">Heartbeat Receiver</text>
+  <path d="M120 236H180L198 214L216 254L234 224L250 236H384" stroke="#B8FF2C" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="440" y="136" width="320" height="144" rx="14" fill="#12151B" stroke="#242933"/>
+  <text x="464" y="168" fill="#38BDF8" font-family="monospace" font-size="11">SESSION MANAGEMENT</text>
+  <text x="464" y="198" fill="#F4F6F8" font-family="sans-serif" font-size="19" font-weight="700">Machine Sessions</text>
+  <text x="464" y="232" fill="#A1A8B3" font-family="sans-serif" font-size="12">Active tracking &amp; status logs</text>
+  <rect x="464" y="246" width="136" height="6" rx="3" fill="#38BDF8"/>
+
+  <rect x="784" y="136" width="320" height="144" rx="14" fill="#12151B" stroke="#242933"/>
+  <text x="808" y="168" fill="#C084FC" font-family="monospace" font-size="11">ANGULAR ADMIN PANEL</text>
+  <text x="808" y="198" fill="#F4F6F8" font-family="sans-serif" font-size="19" font-weight="700">Reports &amp; Media</text>
+  <text x="808" y="232" fill="#A1A8B3" font-family="sans-serif" font-size="12">Screenshots &amp; file uploads</text>
+  <rect x="808" y="246" width="144" height="6" rx="3" fill="#C084FC"/>
+  <!-- Bottom Monitoring Grid -->
+  <rect x="96" y="304" width="664" height="356" rx="14" fill="#12151B" stroke="#242933"/>
+  <text x="122" y="340" fill="#F4F6F8" font-family="sans-serif" font-size="15" font-weight="600">Machine Monitoring Feed</text>
+  <rect x="122" y="366" width="612" height="58" rx="10" fill="#0B0D11" stroke="#1E222B"/>
+  <circle cx="148" cy="395" r="5" fill="#B8FF2C"/>
+  <rect x="168" y="387" width="160" height="14" rx="4" fill="#232834"/>
+  <text x="530" y="399" fill="#A1A8B3" font-family="monospace" font-size="11">PKT Local Timestamp</text>
+
+  <rect x="122" y="438" width="612" height="58" rx="10" fill="#0B0D11" stroke="#1E222B"/>
+  <circle cx="148" cy="467" r="5" fill="#B8FF2C"/>
+  <rect x="168" y="459" width="190" height="14" rx="4" fill="#232834"/>
+  <text x="530" y="471" fill="#A1A8B3" font-family="monospace" font-size="11">Session Heartbeat OK</text>
+
+  <rect x="122" y="510" width="612" height="58" rx="10" fill="#0B0D11" stroke="#1E222B"/>
+  <circle cx="148" cy="539" r="5" fill="#38BDF8"/>
+  <rect x="168" y="531" width="140" height="14" rx="4" fill="#232834"/>
+  <text x="530" y="543" fill="#A1A8B3" font-family="monospace" font-size="11">MongoDB Document Sync</text>
+  <text x="122" y="622" fill="#717884" font-family="monospace" font-size="11">STACK: Angular · Node.js · MongoDB</text>
+  <!-- Screenshots & File Uploads Preview -->
+  <rect x="784" y="304" width="320" height="356" rx="14" fill="#12151B" stroke="#242933"/>
+  <text x="810" y="340" fill="#F4F6F8" font-family="sans-serif" font-size="15" font-weight="600">Screenshots &amp; Uploads</text>
+  <rect x="810" y="366" width="268" height="144" rx="10" fill="#0B0D11" stroke="#1E222B"/>
+  <rect x="830" y="388" width="228" height="78" rx="6" fill="#171B24"/>
+  <text x="830" y="490" fill="#A1A8B3" font-family="monospace" font-size="11">Captured Screen Preview</text>
+  <rect x="810" y="526" width="268" height="106" rx="10" fill="#0B0D11" stroke="#B8FF2C" stroke-opacity="0.3"/>
+  <text x="830" y="558" fill="#B8FF2C" font-family="monospace" font-size="11">FILE UPLOAD &amp; REPORTS</text>
+  <text x="830" y="584" fill="#F4F6F8" font-family="sans-serif" font-size="13">Session Logs &amp; Attachments</text>
+  <rect x="830" y="600" width="140" height="8" rx="4" fill="#B8FF2C" fill-opacity="0.5"/>
+</svg>
