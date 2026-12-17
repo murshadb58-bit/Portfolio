@@ -1,10 +1,12 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import { AnimatePresence, motion } from "framer-motion";
 import {
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   ExternalLink,
   FlaskConical,
   Info,
@@ -19,6 +21,11 @@ interface ProjectModalProps {
 }
 
 export function ProjectModal({ project, onClose }: ProjectModalProps) {
+  const [selectedState, setSelectedState] = useState<{
+    projectId: string;
+    index: number;
+  }>({ projectId: "", index: 0 });
+
   useEffect(() => {
     if (!project) return;
     const onKeyDown = (e: KeyboardEvent) => {
@@ -32,6 +39,25 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
       document.body.style.overflow = prevOverflow;
     };
   }, [project, onClose]);
+
+  const gallery =
+    project && project.gallery && project.gallery.length > 0
+      ? project.gallery
+      : project
+        ? [{ src: project.screenshot, alt: project.screenshotAlt }]
+        : [];
+
+  const activeImageIndex =
+    project && selectedState.projectId === project.id
+      ? Math.min(selectedState.index, Math.max(gallery.length - 1, 0))
+      : 0;
+
+  const setActiveImageIndex = (index: number) => {
+    if (!project) return;
+    setSelectedState({ projectId: project.id, index });
+  };
+
+  const activeImage = gallery[activeImageIndex] ?? gallery[0];
 
   return (
     <AnimatePresence>
@@ -99,16 +125,91 @@ export function ProjectModal({ project, onClose }: ProjectModalProps) {
 
             {/* Body */}
             <div className="space-y-6 p-6">
-              {/* Preview Visual */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10 bg-[#07080a]">
-                <Image
-                  src={project.screenshot}
-                  alt={project.screenshotAlt}
-                  fill
-                  sizes="(max-width: 768px) 100vw, 768px"
-                  className="object-cover"
-                />
-              </div>
+              {/* Preview Visual & Gallery */}
+              {activeImage && (
+                <div className="space-y-3">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/10 bg-[#07080a]">
+                    <Image
+                      src={activeImage.src}
+                      alt={activeImage.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, 768px"
+                      className="object-cover"
+                    />
+
+                    {activeImage.label && (
+                      <span className="absolute top-3 left-3 rounded-md border border-white/15 bg-black/75 px-2.5 py-1 font-mono text-[11px] text-[#f4f6f8] backdrop-blur-md">
+                        {activeImage.label}
+                      </span>
+                    )}
+
+                    {gallery.length > 1 && (
+                      <>
+                        <button
+                          type="button"
+                          aria-label="Previous image"
+                          onClick={() =>
+                            setActiveImageIndex(
+                              (activeImageIndex - 1 + gallery.length) %
+                                gallery.length
+                            )
+                          }
+                          className="absolute top-1/2 left-3 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/70 text-[#f4f6f8] backdrop-blur-md transition-colors hover:border-[#b8ff2c]/50 hover:text-[#b8ff2c]"
+                        >
+                          <ChevronLeft className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                        <button
+                          type="button"
+                          aria-label="Next image"
+                          onClick={() =>
+                            setActiveImageIndex(
+                              (activeImageIndex + 1) % gallery.length
+                            )
+                          }
+                          className="absolute top-1/2 right-3 flex h-9 w-9 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-white/15 bg-black/70 text-[#f4f6f8] backdrop-blur-md transition-colors hover:border-[#b8ff2c]/50 hover:text-[#b8ff2c]"
+                        >
+                          <ChevronRight className="h-4 w-4" aria-hidden="true" />
+                        </button>
+                      </>
+                    )}
+                  </div>
+
+                  {gallery.length > 1 && (
+                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+                      {gallery.map((item, index) => {
+                        const isSelected = index === activeImageIndex;
+                        return (
+                          <button
+                            key={item.src}
+                            type="button"
+                            onClick={() => setActiveImageIndex(index)}
+                            className={`group relative overflow-hidden rounded-xl border text-left transition-all cursor-pointer ${
+                              isSelected
+                                ? "border-[#b8ff2c] ring-1 ring-[#b8ff2c]/50"
+                                : "border-white/10 opacity-75 hover:border-white/25 hover:opacity-100"
+                            }`}
+                          >
+                            <div className="relative aspect-[16/10] w-full bg-[#07080a]">
+                              <Image
+                                src={item.src}
+                                alt={item.alt}
+                                fill
+                                sizes="220px"
+                                className="object-cover"
+                              />
+                            </div>
+                            {item.label && (
+                              <div className="truncate bg-[#0b0d11] px-2.5 py-1.5 font-mono text-[11px] text-[#d1d5db]">
+                                {item.label}
+                              </div>
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
 
               {/* Description */}
               <div>

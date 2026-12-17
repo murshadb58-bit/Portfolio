@@ -8,6 +8,7 @@ import {
   Check,
   ExternalLink,
   FlaskConical,
+  Images,
   Layers,
 } from "lucide-react";
 import { GitHubIcon } from "./BrandIcons";
@@ -44,7 +45,12 @@ export function Projects() {
               className="glass-card group flex flex-col overflow-hidden rounded-2xl transition-colors hover:border-[#b8ff2c]/35"
             >
               {/* Screenshot / Preview Header */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/8 bg-[#07080a]">
+              <button
+                type="button"
+                onClick={() => setSelectedProject(project)}
+                aria-label={`Inspect ${project.title} visuals and details`}
+                className="relative aspect-[16/10] w-full cursor-pointer overflow-hidden border-b border-white/8 bg-[#07080a] text-left"
+              >
                 <Image
                   src={project.screenshot}
                   alt={project.screenshotAlt}
@@ -70,12 +76,19 @@ export function Projects() {
                   </span>
                 </div>
 
-                {project.isScreenshotPlaceholder && (
-                  <span className="absolute right-3 bottom-3 rounded-md border border-white/12 bg-black/70 px-2 py-0.5 font-mono text-[10px] text-[#a1a8b3] backdrop-blur-md">
-                    System Preview
+                {project.gallery && project.gallery.length > 1 ? (
+                  <span className="absolute right-3 bottom-3 inline-flex items-center gap-1.5 rounded-md border border-white/15 bg-black/75 px-2.5 py-1 font-mono text-[10px] text-[#f4f6f8] backdrop-blur-md">
+                    <Images className="h-3 w-3 text-[#b8ff2c]" aria-hidden="true" />
+                    {project.gallery.length} Screens
                   </span>
+                ) : (
+                  project.isScreenshotPlaceholder && (
+                    <span className="absolute right-3 bottom-3 rounded-md border border-white/12 bg-black/70 px-2 py-0.5 font-mono text-[10px] text-[#a1a8b3] backdrop-blur-md">
+                      System Preview
+                    </span>
+                  )
                 )}
-              </div>
+              </button>
 
               {/* Card Body */}
               <div className="flex flex-1 flex-col p-6">

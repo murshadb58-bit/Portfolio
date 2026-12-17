@@ -6,6 +6,7 @@ import {
   Check,
   Copy,
   Info,
+  Loader2,
   Mail,
   MapPin,
   Send,
@@ -30,6 +31,8 @@ export function Contact({
   const [message, setMessage] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<string | null>(null);
+  const [isSending, setIsSending] = useState(false);
+  const [showMailtoFallback, setShowMailtoFallback] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [copiedMessage, setCopiedMessage] = useState(false);
 
@@ -58,24 +61,71 @@ export function Contact({
     return true;
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const getMailtoHref = () => {
+    const finalSubject = subject.trim() || `Portfolio Inquiry from ${name.trim()}`;
+    const bodyText = buildFormattedBody();
+    return `mailto:${encodeURIComponent(configuredEmail)}?subject=${encodeURIComponent(
+      finalSubject
+    )}&body=${encodeURIComponent(bodyText)}`;
+  };
+
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    if (isSending) return;
     setFeedback(null);
+    setShowMailtoFallback(false);
     if (!validateForm()) return;
 
     const finalSubject = subject.trim() || `Portfolio Inquiry from ${name.trim()}`;
-    const bodyText = buildFormattedBody();
+    setIsSending(true);
 
-    if (hasEmail) {
-      const mailtoHref = `mailto:${encodeURIComponent(configuredEmail)}?subject=${encodeURIComponent(
-        finalSubject
-      )}&body=${encodeURIComponent(bodyText)}`;
-      window.location.assign(mailtoHref);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: senderEmail.trim(),
+          subject: finalSubject,
+          message: message.trim(),
+        }),
+      });
+
+      const payload = (await response.json().catch(() => ({}))) as {
+        ok?: boolean;
+        message?: string;
+        error?: string;
+      };
+
+      if (!response.ok || !payload.ok) {
+        setError(
+          payload.error ||
+            "Could not deliver your message via SMTP. You can copy it or open your email client below."
+        );
+        if (hasEmail) {
+          setShowMailtoFallback(true);
+        }
+        return;
+      }
+
+      setError(null);
       setFeedback(
-        "Opened your default email client with the pre-filled message."
+        payload.message ||
+          "Your message has been delivered to my email inbox. Thank you for reaching out!"
       );
-    } else {
-      handleCopyMessage(finalSubject, bodyText);
+      setName("");
+      setSenderEmail("");
+      setMessage("");
+      onSubjectChange("");
+    } catch {
+      setError(
+        "Network error while sending message. Please try again or use your email client below."
+      );
+      if (hasEmail) {
+        setShowMailtoFallback(true);
+      }
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -291,9 +341,7 @@ export function Contact({
                   Send a Message
                 </h3>
                 <p className="mt-1 text-xs text-[#a1a8b3] sm:text-sm">
-                  {hasEmail
-                    ? "Compose your inquiry below to open a pre-filled email draft in your mail app."
-                    : "Composes a structured inquiry using mailto / clipboard fallback (no backend server required)."}
+                  Send your inquiry directly to my inbox via SMTP, or copy the formatted message below.
                 </p>
               </div>
             </div>
@@ -370,9 +418,20 @@ export function Contact({
               </div>
 
               {error && (
-                <p role="alert" className="text-xs font-medium text-rose-400">
-                  {error}
-                </p>
+                <div
+                  role="alert"
+                  className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-rose-400/30 bg-rose-400/10 px-4 py-3 text-xs font-medium text-rose-300"
+                >
+                  <span>{error}</span>
+                  {showMailtoFallback && hasEmail && (
+                    <a
+                      href={getMailtoHref()}
+                      className="underline decoration-rose-300/70 underline-offset-4 hover:text-white"
+                    >
+                      Open in Email Client
+                    </a>
+                  )}
+                </div>
               )}
 
               {feedback && (
@@ -387,12 +446,20 @@ export function Contact({
               <div className="flex flex-col gap-3 pt-2 sm:flex-row">
                 <button
                   type="submit"
-                  className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#b8ff2c] px-5 py-3 text-sm font-semibold text-[#07080a] transition-colors hover:bg-[#c9ff5c]"
+                  disabled={isSending}
+                  className="inline-flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#b8ff2c] px-5 py-3 text-sm font-semibold text-[#07080a] transition-colors hover:bg-[#c9ff5c] disabled:cursor-not-allowed disabled:opacity-65"
                 >
-                  <Send className="h-4 w-4" aria-hidden="true" />
-                  <span>
-                    {hasEmail ? "Open in Email Client" : "Prepare & Copy Inquiry"}
-                  </span>
+                  {isSending ? (
+                    <>
+                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      <span>Sending Message...</span>
+                    </>
+                  ) : (
+                    <>
+                      <Send className="h-4 w-4" aria-hidden="true" />
+                      <span>Send Message</span>
+                    </>
+                  )}
                 </button>
 
                 <button
