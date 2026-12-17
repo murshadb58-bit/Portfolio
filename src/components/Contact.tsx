@@ -2,15 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import { motion } from "framer-motion";
-import {
-  Check,
-  Copy,
-  Info,
-  Loader2,
-  Mail,
-  MapPin,
-  Send,
-} from "lucide-react";
+import { Check, Copy, Info, Loader2, Mail, MapPin, Send } from "lucide-react";
 import { GitHubIcon, LinkedInIcon } from "./BrandIcons";
 import { profile } from "@/data/profile";
 import { SectionHeading } from "./SectionHeading";
@@ -62,10 +54,11 @@ export function Contact({
   };
 
   const getMailtoHref = () => {
-    const finalSubject = subject.trim() || `Portfolio Inquiry from ${name.trim()}`;
+    const finalSubject =
+      subject.trim() || `Portfolio Inquiry from ${name.trim()}`;
     const bodyText = buildFormattedBody();
     return `mailto:${encodeURIComponent(configuredEmail)}?subject=${encodeURIComponent(
-      finalSubject
+      finalSubject,
     )}&body=${encodeURIComponent(bodyText)}`;
   };
 
@@ -76,7 +69,8 @@ export function Contact({
     setShowMailtoFallback(false);
     if (!validateForm()) return;
 
-    const finalSubject = subject.trim() || `Portfolio Inquiry from ${name.trim()}`;
+    const finalSubject =
+      subject.trim() || `Portfolio Inquiry from ${name.trim()}`;
     setIsSending(true);
 
     try {
@@ -100,7 +94,7 @@ export function Contact({
       if (!response.ok || !payload.ok) {
         setError(
           payload.error ||
-            "Could not deliver your message via SMTP. You can copy it or open your email client below."
+            "Could not deliver your message via SMTP. You can copy it or open your email client below.",
         );
         if (hasEmail) {
           setShowMailtoFallback(true);
@@ -111,7 +105,7 @@ export function Contact({
       setError(null);
       setFeedback(
         payload.message ||
-          "Your message has been delivered to my email inbox. Thank you for reaching out!"
+          "Your message has been delivered to my email inbox. Thank you for reaching out!",
       );
       setName("");
       setSenderEmail("");
@@ -119,7 +113,7 @@ export function Contact({
       onSubjectChange("");
     } catch {
       setError(
-        "Network error while sending message. Please try again or use your email client below."
+        "Network error while sending message. Please try again or use your email client below.",
       );
       if (hasEmail) {
         setShowMailtoFallback(true);
@@ -131,12 +125,13 @@ export function Contact({
 
   const handleCopyMessage = async (
     customSubject?: string,
-    customBody?: string
+    customBody?: string,
   ) => {
     if (!customBody && !validateForm()) return;
 
     const finalSubject =
-      customSubject ?? (subject.trim() || `Portfolio Inquiry from ${name.trim()}`);
+      customSubject ??
+      (subject.trim() || `Portfolio Inquiry from ${name.trim()}`);
     const bodyText = customBody ?? buildFormattedBody();
     const fullText = `Subject: ${finalSubject}\n\n${bodyText}`;
 
@@ -146,11 +141,13 @@ export function Contact({
       setFeedback(
         hasEmail
           ? "Formatted message copied to your clipboard."
-          : "No recipient email is configured yet in src/data/profile.ts. Your formatted inquiry has been copied to the clipboard."
+          : "No recipient email is configured yet in src/data/profile.ts. Your formatted inquiry has been copied to the clipboard.",
       );
       setTimeout(() => setCopiedMessage(false), 3000);
     } catch {
-      setError("Could not access clipboard automatically. Please copy manually.");
+      setError(
+        "Could not access clipboard automatically. Please copy manually.",
+      );
     }
   };
 
@@ -320,7 +317,8 @@ export function Contact({
                     Based in {profile.location}
                   </div>
                   <p className="text-xs text-[#a1a8b3]">
-                    Available for local and international remote engineering collaboration.
+                    Available for local and international remote engineering
+                    collaboration.
                   </p>
                 </div>
               </div>
@@ -341,7 +339,8 @@ export function Contact({
                   Send a Message
                 </h3>
                 <p className="mt-1 text-xs text-[#a1a8b3] sm:text-sm">
-                  Send your inquiry directly to my inbox via SMTP, or copy the formatted message below.
+                  Send your inquiry directly to my inbox via SMTP, or copy the
+                  formatted message below.
                 </p>
               </div>
             </div>
@@ -451,7 +450,10 @@ export function Contact({
                 >
                   {isSending ? (
                     <>
-                      <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                      <Loader2
+                        className="h-4 w-4 animate-spin"
+                        aria-hidden="true"
+                      />
                       <span>Sending Message...</span>
                     </>
                   ) : (
@@ -469,7 +471,10 @@ export function Contact({
                 >
                   {copiedMessage ? (
                     <>
-                      <Check className="h-4 w-4 text-[#b8ff2c]" aria-hidden="true" />
+                      <Check
+                        className="h-4 w-4 text-[#b8ff2c]"
+                        aria-hidden="true"
+                      />
                       <span>Copied</span>
                     </>
                   ) : (
